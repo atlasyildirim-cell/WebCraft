@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
+<title>WebCraft 1.2.0 — Web Development Studio</title>
+<style>
+:root{--bg:#0d1018;--panel:#151a26;--panel2:#1b2231;--line:#293246;--text:#edf2ff;--muted:#9aa7bd;--accent:#7c8cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;height:100vh;overflow:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.topbar{height:62px;background:#111622;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;white-space:nowrap}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7c8cff,#b184ff);display:grid;place-items:center;color:white;font-weight:900;font-size:18px}
+.project-title{color:var(--muted)}.project-title strong{color:var(--text)}.top-actions{margin-left:auto;display:flex;gap:8px}
+.btn{padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);font-weight:650}.btn:hover{border-color:#6575a4}.btn.primary{background:linear-gradient(135deg,#7184ff,#9676ed);border:0;color:white}.btn.subtle{background:transparent;color:var(--muted)}
+.layout{height:calc(100vh - 62px);display:grid;grid-template-columns:205px minmax(300px,1fr) minmax(300px,40%);min-height:0}
+.sidebar{background:var(--panel);border-right:1px solid var(--line);padding:16px 12px}.label{font-size:10px;letter-spacing:1.3px;color:#74819a;font-weight:800;margin:7px 9px 12px;text-transform:uppercase}
+.side-btn{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border-radius:9px;background:transparent;color:var(--muted);text-align:left;margin:2px 0;border:0}.side-btn.active,.side-btn:hover{background:#252d40;color:var(--text)}
+.project-card{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#111723}.project-card strong{display:block;font-size:12px}.project-card small{color:var(--muted)}
+.editor-area{display:flex;flex-direction:column;min-width:0;background:#10141e}.editor-toolbar{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 12px;gap:5px}
+.tab{padding:8px 12px;border-radius:8px;color:var(--muted);background:transparent;border:0}.tab.active{color:var(--text);background:#252d40}.editor-status{margin-left:auto;color:var(--muted);font-size:11px}
+.code-wrap{position:relative;flex:1;min-height:0;display:flex;background:#0f131d}.line-numbers{padding:16px 10px 16px 12px;text-align:right;color:#59657c;font:13px/1.65 ui-monospace,Consolas,monospace;user-select:none;overflow:hidden;min-width:44px;white-space:pre}.code{flex:1;resize:none;border:0;outline:0;background:transparent;color:#dce6ff;padding:16px 14px 30px 8px;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto;display:none}.code.active{display:block}
+.editor-footer{height:31px;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 13px;color:var(--muted);font-size:11px;gap:16px}
+.preview{display:flex;flex-direction:column;min-width:0;background:#171d2a;border-left:1px solid var(--line)}.preview-head{height:48px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--line)}.preview-head strong{font-size:12px}.device{margin-left:auto;display:flex;gap:4px}.device button{background:transparent;color:var(--muted);padding:6px 8px;border:0;border-radius:6px}.device button.active{background:#303a52;color:white}.preview-frame{padding:12px;flex:1;min-height:0}.preview-frame iframe{width:100%;height:100%;border:0;border-radius:9px;background:white;display:block}.console-panel{height:170px;flex:0 0 170px;border-top:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#10141e}.console-heading{height:37px;flex:0 0 37px;display:flex;align-items:center;padding:0 12px;color:var(--muted);font-size:11px}.console-clear{margin-left:auto;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 8px}.console-output{overflow:auto;padding:5px 12px 12px;font:11px/1.6 ui-monospace,Consolas,monospace}.console-entry{padding:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.console-entry.error{color:#ff8294}.console-entry.warn{color:#f3c978}.console-entry.info{color:#8fa0bd}.console-entry.log{color:#cbd6eb}
+.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:18px;z-index:5}.modal-backdrop.show{display:grid}.modal{width:min(440px,100%);background:#1a2130;border:1px solid #34405a;border-radius:15px;padding:20px}.modal h2{margin:0 0 7px}.modal p{color:var(--muted);margin:0 0 16px}.modal input{width:100%;background:#101622;border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--text)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202a3c;border:1px solid #435170;padding:10px 15px;border-radius:9px;transition:.2s;z-index:8;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:950px){.layout{grid-template-columns:175px minmax(250px,1fr)}.preview{display:none}}
+@media(max-width:600px){body{overflow:auto;height:auto;min-height:100vh}.topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:10px}.project-title{display:none}.top-actions .btn{padding:8px}.layout{height:calc(100vh - 60px);grid-template-columns:1fr}.sidebar{display:none}.editor-area{min-height:calc(100vh - 60px)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">W</div> WebCraft</div>
+  <div class="project-title">Project / <strong id="projectName">My First Website</strong></div>
+  <div class="top-actions">
+    <button class="btn subtle" id="newProjectBtn">＋ New</button>
+    <button class="btn" id="saveBtn">Save</button>
+    <button class="btn primary" id="runBtn">▶ Run</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="label">Workspace</div>
+    <button class="side-btn active">▦ &nbsp; Editor</button>
+    <button class="side-btn" id="previewNav">◉ &nbsp; Preview</button>
+    <button class="side-btn" id="projectsNav">▤ &nbsp; Projects</button>
+    <div class="label" style="margin-top:24px">Project files</div>
+    <button class="side-btn active" data-editor="html">🌐 &nbsp; index.html</button>
+    <button class="side-btn" data-editor="css">🎨 &nbsp; style.css</button>
+    <button class="side-btn" data-editor="js">⚡ &nbsp; script.js</button>
+    <button class="side-btn" id="consoleNav">⌁ &nbsp; Console</button>
+    <div class="project-card"><strong>WEBCRAFT 1.2.0</strong><small>Preview tools and console</small></div>
+  </aside>
+  <main class="editor-area">
+    <div class="editor-toolbar">
+      <button class="tab active" data-tab="html">index.html</button>
+      <button class="tab" data-tab="css">style.css</button>
+      <button class="tab" data-tab="js">script.js</button>
+      <div class="editor-status" id="saveStatus">Ready</div>
+    </div>
+    <div class="code-wrap">
+      <div class="line-numbers" id="lineNumbers">1</div>
+      <textarea class="code active" id="htmlCode" spellcheck="false" aria-label="HTML editor"></textarea>
+      <textarea class="code" id="cssCode" spellcheck="false" aria-label="CSS editor"></textarea>
+      <textarea class="code" id="jsCode" spellcheck="false" aria-label="JavaScript editor"></textarea>
+    </div>
+    <div class="editor-footer"><span id="languageLabel">HTML</span><span id="lineCount">Ln 1, Col 1</span><span style="margin-left:auto">UTF-8</span><span>WebCraft</span></div>
+  </main>
+  <section class="preview" id="previewPanel">
+    <div class="preview-head"><strong>Live Preview</strong><div class="device"><button class="active" data-width="100%" title="Desktop">▰</button><button data-width="768px" title="Tablet">▯</button><button data-width="390px" title="Mobile">▯</button></div><button class="btn" id="refreshBtn" style="padding:6px 9px">↻ Refresh</button></div>
+    <div class="preview-frame"><iframe id="previewFrame" title="Website preview" sandbox="allow-scripts"></iframe></div>
+    <section class="console-panel" id="consolePanel"><div class="console-heading"><strong>Developer Console</strong><button class="console-clear" id="clearConsole">Clear</button></div><div class="console-output" id="consoleOutput"><div class="console-entry info">WebCraft console ready. Run your project to see messages.</div></div></section>
+  </section>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal">
+  <h2>Create a project</h2><p>Give your new website project a name.</p>
+  <input id="projectInput" maxlength="48" value="My New Website" aria-label="Project name">
+  <div class="modal-actions"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="createProject">Create project</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const starters = {
+html:`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Website</title>
+</head>
+<body>
+  <main class="card">
+    <h1>Hello, WebCraft! ✨</h1>
+    <p>Your website is ready. Edit HTML, CSS, and JavaScript in their own tabs.</p>
+    <button id="helloButton">Try me</button>
+  </main>
+</body>
+</html>`,
+css:`* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: linear-gradient(135deg, #e8edff, #f8f5ff);
+}
+
+.card {
+  width: min(520px, 90%);
+  padding: 42px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 20px 60px #26345b20;
+  text-align: center;
+}
+
+h1 { color: #5265dc; }
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  color: white;
+  background: #6576ed;
+  cursor: pointer;
+}`,
+js:`const button = document.querySelector("#helloButton");
+
+button.addEventListener("click", () => {
+  alert("Your WebCraft JavaScript works!");
+});`
+};
+const editors={html:document.getElementById('htmlCode'),css:document.getElementById('cssCode'),js:document.getElementById('jsCode')};
+let active='html',projectName='My First Website',toastTimer;
+Object.keys(editors).forEach(k=>editors[k].value=starters[k]);
+function currentEditor(){return editors[active]}
+function updateLines(){
+ const ed=currentEditor(),before=ed.value.slice(0,ed.selectionStart),line=before.split('\n').length,col=before.split('\n').pop().length+1;
+ document.getElementById('lineNumbers').textContent=Array.from({length:ed.value.split('\n').length},(_,i)=>i+1).join('\n');
+ document.getElementById('lineCount').textContent=`Ln ${line}, Col ${col}`;
+ document.getElementById('languageLabel').textContent=active.toUpperCase();
+}
+function switchEditor(key){
+ active=key;
+ Object.entries(editors).forEach(([k,ed])=>ed.classList.toggle('active',k===key));
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
+ document.querySelectorAll('[data-editor]').forEach(b=>b.classList.toggle('active',b.dataset.editor===key));
+ updateLines();currentEditor().focus();
+}
+function clearConsole(){
+ document.getElementById('consoleOutput').innerHTML='';
+}
+function addConsole(type,message){
+ const output=document.getElementById('consoleOutput');
+ const row=document.createElement('div');
+ row.className='console-entry '+type;
+ row.textContent='['+type.toUpperCase()+'] '+message;
+ output.appendChild(row);output.scrollTop=output.scrollHeight;
+}
+function runPreview(){
+ clearConsole();
+ addConsole('info','Building preview…');
+ const doc=editors.html.value;
+ const css=`<style>${editors.css.value.replace(/<\/style/gi,'<\\/style')}</style>`;
+ const js=`<script>${editors.js.value.replace(/<\/script/gi,'<\\/script')}<\/script>`;
+ const output=doc.includes('</head>')?doc.replace('</head>',css+'</head>').replace('</body>',js+'</body>'):doc+css+js;
+ const bridge=`<script>
+ (function(){
+   const send=(type,args)=>parent.postMessage({source:'webcraft-preview',type,message:Array.from(args).map(v=>{try{return typeof v==='string'?v:JSON.stringify(v)}catch(e){return String(v)}}).join(' ')},'*');
+   ['log','info','warn','error'].forEach(type=>{const original=console[type].bind(console);console[type]=(...args)=>{send(type,args);original(...args)}});
+   window.addEventListener('error',event=>send('error',[event.message+' ('+event.lineno+':'+event.colno+')']));
+   window.addEventListener('unhandledrejection',event=>send('error',['Unhandled promise rejection:',event.reason]));
+ })();
+ <\/script>`;
+ const instrumented=output.includes('</head>')?output.replace('</head>',bridge+'</head>'):bridge+output;
+ document.getElementById('previewFrame').srcdoc=instrumented;
+ addConsole('info','Preview refreshed.');
+ document.getElementById('saveStatus').textContent='Preview updated';
+}
+function saveProject(){
+ const data={name:projectName,html:editors.html.value,css:editors.css.value,js:editors.js.value,updated:new Date().toISOString()};
+ localStorage.setItem('webcraft-project-'+projectName,JSON.stringify(data));
+ localStorage.setItem('webcraft-last-project',projectName);
+ document.getElementById('saveStatus').textContent='Saved locally';showToast('Project saved in this browser.');
+}
+function showToast(message){
+ const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);
+}
+Object.entries(editors).forEach(([key,ed])=>{
+ ed.addEventListener('input',()=>{if(key===active)updateLines();document.getElementById('saveStatus').textContent='Unsaved changes';});
+ ed.addEventListener('click',updateLines);ed.addEventListener('keyup',updateLines);
+ ed.addEventListener('scroll',()=>{document.getElementById('lineNumbers').scrollTop=ed.scrollTop;});
+});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchEditor(b.dataset.tab)));
+document.querySelectorAll('[data-editor]').forEach(b=>b.addEventListener('click',()=>switchEditor(b.dataset.editor)));
+document.getElementById('runBtn').addEventListener('click',runPreview);
+document.getElementById('refreshBtn').addEventListener('click',runPreview);
+document.getElementById('saveBtn').addEventListener('click',saveProject);
+document.querySelectorAll('[data-width]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-width]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.getElementById('previewFrame').style.width=b.dataset.width;
+ document.getElementById('previewFrame').style.margin='0 auto';
+}));
+document.getElementById('newProjectBtn').addEventListener('click',()=>{document.getElementById('modalBackdrop').classList.add('show');document.getElementById('projectInput').focus();});
+document.getElementById('cancelModal').addEventListener('click',()=>document.getElementById('modalBackdrop').classList.remove('show'));
+document.getElementById('createProject').addEventListener('click',()=>{
+ const name=document.getElementById('projectInput').value.trim();if(!name){showToast('Enter a project name first.');return;}
+ projectName=name;document.getElementById('projectName').textContent=name;
+ Object.keys(editors).forEach(k=>editors[k].value=starters[k].replaceAll('My First Website',name));
+ document.getElementById('modalBackdrop').classList.remove('show');switchEditor('html');runPreview();saveProject();showToast('New project created.');
+});
+document.getElementById('projectInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('createProject').click();});
+document.getElementById('projectsNav').addEventListener('click',()=>{
+ const keys=Object.keys(localStorage).filter(k=>k.startsWith('webcraft-project-'));
+ showToast(keys.length?`${keys.length} saved project(s) in this browser.`:'No saved projects yet.');
+});
+document.getElementById('previewNav').addEventListener('click',()=>showToast('Use the preview panel on a wider screen.'));
+window.addEventListener('message',event=>{
+ const data=event.data;
+ if(!data||data.source!=='webcraft-preview')return;
+ addConsole(data.type||'log',data.message||'');
+});
+document.getElementById('clearConsole').addEventListener('click',()=>{clearConsole();addConsole('info','Console cleared.');});
+document.getElementById('consoleNav').addEventListener('click',()=>{
+ document.getElementById('consolePanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+const last=localStorage.getItem('webcraft-last-project');
+if(last){try{const data=JSON.parse(localStorage.getItem('webcraft-project-'+last));if(data){projectName=data.name||last;document.getElementById('projectName').textContent=projectName;editors.html.value=data.html||starters.html;editors.css.value=data.css||starters.css;editors.js.value=data.js||starters.js;}}catch(e){}}
+updateLines();runPreview();
+</script>
+</body>
+</html>
