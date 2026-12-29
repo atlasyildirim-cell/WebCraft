@@ -63,10 +63,10 @@ WebCraft/
 
 - [x] Project concept
 - [x] Initial documentation
-- [ ] Main interface
-- [ ] HTML editor
-- [ ] CSS editor
-- [ ] JavaScript editor
+- [x] Main interface
+- [x] HTML editor
+- [x] CSS editor
+- [x] JavaScript editor
 - [ ] Live preview
 - [ ] Visual editor
 - [ ] Drag-and-drop functionality
