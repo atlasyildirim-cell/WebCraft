@@ -67,8 +67,8 @@ WebCraft/
 - [x] HTML editor
 - [x] CSS editor
 - [x] JavaScript editor
-- [ ] Live preview
-- [ ] Visual editor
+- [x] Live preview
+- [x] Visual editor
 - [ ] Drag-and-drop functionality
 - [ ] Template gallery
 - [ ] Export system
